@@ -121,8 +121,9 @@ public class BasicGameApp implements Runnable {
 	}
 
 	public void crashing(){
-		if (astro.hitbox.intersects(astro2.hitbox)){
+		if (astro.hitbox.intersects(astro2.hitbox)&& astro.isCrashing == false){
 			System.out.println("crash");
+			System.out.println(astro.isCrashing);
 			astro.dx= -astro.dx;
 			astro2.dx= -astro2.dx;
 			astro.width= astro.width + 5;
@@ -130,6 +131,12 @@ public class BasicGameApp implements Runnable {
 			astro2.width= astro2.width + 5;
 			astro2.height= astro2.height + 5;
 
+
+			astro.isCrashing = true;
+
+		}
+		if(!astro.hitbox.intersects(astro2.hitbox)){ // when they are not crashng
+			astro.isCrashing = false;
 		}
 	}
 	
