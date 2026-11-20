@@ -16,6 +16,7 @@ public class Astronaut {
     public int height;
     public boolean isAlive;
     public Rectangle hitbox;
+    public boolean isCrashing;
     //a boolean to denote if the hero is alive or dead.
 
 
@@ -30,12 +31,13 @@ public class Astronaut {
     public Astronaut(int pXpos, int pYpos) {
         xpos = pXpos;
         ypos = pYpos;
-        dx =20;
-        dy =20;
+        dx =10;
+        dy =5;
         width = 100;
         height = 50;
         isAlive = true;
         hitbox = new Rectangle(xpos, ypos, width, height);
+        isCrashing = false;
 
     } // constructor
 
@@ -53,7 +55,7 @@ public class Astronaut {
     //todo: make a method called bounce
 
     public void bounce(){
-        if(xpos>1000-width){
+        if(xpos>1000){
             dx= -dx;
         }
         if(xpos<0){
