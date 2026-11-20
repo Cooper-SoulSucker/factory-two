@@ -14,7 +14,9 @@ public class Astronaut {
     public int dy;                    //the speed of the hero in the y direction
     public int width;
     public int height;
-    public boolean isAlive;            //a boolean to denote if the hero is alive or dead.
+    public boolean isAlive;
+    public Rectangle hitbox;
+    //a boolean to denote if the hero is alive or dead.
 
 
     // METHOD DEFINITION SECTION
@@ -28,11 +30,12 @@ public class Astronaut {
     public Astronaut(int pXpos, int pYpos) {
         xpos = pXpos;
         ypos = pYpos;
-        dx =5;
-        dy =2;
+        dx =20;
+        dy =20;
         width = 100;
         height = 50;
         isAlive = true;
+        hitbox = new Rectangle(xpos, ypos, width, height);
 
     } // constructor
 
@@ -42,6 +45,7 @@ public class Astronaut {
         xpos = xpos + dx;
         ypos = ypos + dy;
         System.out.println(xpos);
+        hitbox = new Rectangle(xpos, ypos, width, height);
 
     }
 

@@ -76,7 +76,7 @@ public class BasicGameApp implements Runnable {
 		astro = new Astronaut(10,100);
 		astro2 = new Astronaut(300, 10);
 		System.out.println(astro.dx);
-		astro2.dx = 25;
+		astro2.dx = 40;
 
 		astro2.dx = randomNumber;
 
@@ -111,12 +111,26 @@ public class BasicGameApp implements Runnable {
 
 	public void moveThings() {
       //calls the move( ) code in the objects
+		crashing();
 
 		astro.move();
 		astro2.move();
 		astro3.move();
 
 
+	}
+
+	public void crashing(){
+		if (astro.hitbox.intersects(astro2.hitbox)){
+			System.out.println("crash");
+			astro.dx= -astro.dx;
+			astro2.dx= -astro2.dx;
+			astro.width= astro.width + 5;
+			astro.height= astro.height + 5;
+			astro2.width= astro2.width + 5;
+			astro2.height= astro2.height + 5;
+
+		}
 	}
 	
    //Pauses or sleeps the computer for the amount specified in milliseconds
