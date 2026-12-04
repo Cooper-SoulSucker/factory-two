@@ -30,8 +30,8 @@ public class Asteroid {
         public Asteroid(int pXpos, int pYpos) {
             xpos = pXpos;
             ypos = pYpos;
-            dx =0;
-            dy =5;
+            dx =3;
+            dy =4;
             width = 50;
             height = 50;
             isAlive = true;
@@ -42,6 +42,7 @@ public class Asteroid {
 
         //The move method.  Everytime this is run (or "called") the hero's x position and y position change by dx and dy
         public void move() {
+            wrap();
             xpos = xpos + dx;
             ypos = ypos + dy;
             System.out.println(xpos);
@@ -49,6 +50,21 @@ public class Asteroid {
 
         }
 
+        public void wrap(){
+            System.out.println(ypos);
+            if(ypos >= 700){ //bottom wall
+                ypos = 0;
+
+            }
+            System.out.println(xpos);
+            if(xpos >= 1000){
+                xpos= 0;
+            }
+
+            //todo: make the asroid wrap on all walls
+
+
+        }
 
 
 

@@ -119,6 +119,8 @@ public class BasicGameApp implements Runnable {
 	public void moveThings() {
       //calls the move( ) code in the objects
 		crashing();
+		astro.move();
+		astro2.move();
 
 		asteroid1.move();
 		asteroid2.move();
